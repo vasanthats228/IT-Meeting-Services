@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Stackly Footer | IT Meeting Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Footer Styles - Matching Navbar Color (Indigo Theme) */
+        .footer {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #e2e8f0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px 30px;
+            overflow-x: hidden;
+        }
+
+        /* Footer Grid */
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* Footer Columns */
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+            display: inline-block;
+            /* NO UNDERLINE - removed */
+        }
+
+        /* Logo Section */
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-logo a {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .footer-logo img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s;
+        }
+
+        .footer-logo img:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            max-width: 280px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: #f97316;
+            transform: translateX(5px);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(249, 115, 22, 0.2);
+        }
+
+        .social-links a:hover {
+            background: #f97316;
+            color: white;
+            transform: translateY(-3px);
+            border-color: transparent;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            margin-top: 0;
+            width: 100%;
+        }
+
+        .newsletter h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            outline: none;
+            min-width: 180px;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .newsletter-input:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #f97316;
+        }
+
+        .newsletter-input.error {
+            border-color: #ff6b6b;
+        }
+
+        .newsletter-btn {
+            background: #f97316;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        .error-message {
+            font-size: 12px;
+            color: #ff6b6b;
+            margin-top: 8px;
+            display: none;
+            text-align: left;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .payment-methods img {
+            height: 30px;
+            width: auto;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .payment-methods img:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid rgba(249, 115, 22, 0.15);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .copyright i {
+            color: #ff6b6b;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #f97316;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            
+            .footer-col p {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                padding: 40px 20px 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                text-align: left;
+            }
+
+            .footer-col {
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .footer-col p {
+                max-width: 100%;
+                text-align: left;
+            }
+
+            .social-links {
+                justify-content: flex-start;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .newsletter-input {
+                width: 100%;
+                min-width: 100%;
+            }
+
+            .newsletter-btn {
+                width: 100%;
+            }
+
+            .error-message {
+                text-align: left;
+            }
+
+            .payment-methods {
+                justify-content: flex-start;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: left;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .footer-links {
+                justify-content: flex-start;
+            }
+
+            .footer-logo img {
+                height: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                padding: 35px 16px 25px;
+            }
+
+            .footer-grid {
+                gap: 30px;
+            }
+
+            .copyright {
+                font-size: 11px;
+            }
+
+            .footer-links {
+                gap: 16px;
+            }
+
+            .footer-links a {
+                font-size: 11px;
+            }
+
+            .payment-methods {
+                gap: 10px;
+            }
+
+            .payment-methods img {
+                height: 28px;
+                padding: 4px 8px;
+            }
+
+            .footer-logo img {
+                height: 55px;
+            }
+
+            .newsletter-input {
+                min-width: 100%;
+            }
+
+            .newsletter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Footer Only - IT Meeting Services Theme (No Underlines) -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Column 1: Logo & About - IT Meeting Services Focused -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <a href="home.html">
+                        <img src="logo2.webp" alt="Stackly Logo" onerror="this.src='https://placehold.co/180x75/f97316/1e1b4b?text=STACKLY'">
+                    </a>
+                </div>
+                <p>Enterprise-grade IT meeting Services — secure video conferencing, team collaboration, and meeting infrastructure for modern businesses.</p>
+                <div class="social-links">
+                    <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404.html"><i class="fab fa-twitter"></i></a>
+                    <a href="404.html"><i class="fab fa-instagram"></i></a>
+                    <a href="404.html"><i class="fab fa-youtube"></i></a>
+                    <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Column 2: Quick Links - Matches Navbar (IT Meeting Services) - NO UNDERLINE -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home.html">🏠 Home</a></li>
+                    <li><a href="schedule-meeting.html">📅 Schedule Meeting</a></li>
+                    <li><a href="join-meeting.html">🔗 Join Meeting</a></li>
+                    <li><a href="recordings.html">🎥 Recordings</a></li>
+                    <li><a href="team-collaboration.html">👥 Team Collaboration</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: IT Meeting Services -->
+            <div class="footer-col">
+                <h3>IT Services</h3>
+                <ul>
+                    <li><a href="404.html">🚀 24/7 Technical Support</a></li>
+                    <li><a href="404.html">⚙️ Meeting Infrastructure</a></li>
+                    <li><a href="404.html">🔒 Secure Conferencing</a></li>
+                    <li><a href="404.html">📊 Meeting Analytics</a></li>
+                    <li><a href="404.html">💡 IT Consulting</a></li>
+                    <li><a href="404.html">📋 Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Newsletter & Payment -->
+            <div class="footer-col">
+                <h3>Stay Updated</h3>
+                <div class="newsletter">
+                    <h4>Subscribe to IT newsletter</h4>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address" class="newsletter-input" id="footerEmail">
+                        <button class="newsletter-btn" id="footerSubscribeBtn">Subscribe</button>
+                    </div>
+                    <div id="footerEmailError" class="error-message">Please enter a valid email address</div>
+                </div>
+                <div class="payment-methods">
+                    <img src="https://placehold.co/40x25/ffffff/1e1b4b?text=VISA" alt="Visa">
+                    <img src="https://placehold.co/40x25/ffffff/1e1b4b?text=MC" alt="Mastercard">
+                    <img src="https://placehold.co/40x25/ffffff/1e1b4b?text=UPI" alt="UPI">
+                    <img src="https://placehold.co/40x25/ffffff/1e1b4b?text=PayPal" alt="PayPal">
+                    <img src="https://placehold.co/40x25/ffffff/1e1b4b?text=Amex" alt="Amex">
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="copyright">
+                &copy; 2026 Stackly IT Meeting Services. All rights reserved. | <i class="fas fa-video"></i> IT Meeting Services
+            </div>
+            <div class="footer-links">
+                <a href="404.html">Terms of Service</a>
+                <a href="404.html">Privacy Policy</a>
+                <a href="404.html">Cookie Policy</a>
+                <a href="404.html">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Newsletter Subscription - Redirects to 404.html on valid email
+    const subscribeBtn = document.getElementById('footerSubscribeBtn');
+    const emailInput = document.getElementById('footerEmail');
+    const emailError = document.getElementById('footerEmailError');
+
+    function validateEmail(email) {
+        return /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(email);
+    }
+
+    if (subscribeBtn) {
+        subscribeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                emailError.classList.add('show');
+                emailInput.classList.add('error');
+                emailError.textContent = 'Please enter your email address';
+            } else if (!validateEmail(email)) {
+                emailError.classList.add('show');
+                emailInput.classList.add('error');
+                emailError.textContent = 'Please enter a valid email address (e.g., name@example.com)';
+            } else {
+                emailError.classList.remove('show');
+                emailInput.classList.remove('error');
+                // Redirect to 404.html on valid email
+                window.location.href = '404.html';
+            }
+        });
+    }
+
+    if (emailInput) {
+        emailInput.addEventListener('input', function() {
+            if (this.value.trim()) {
+                emailError.classList.remove('show');
+                this.classList.remove('error');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

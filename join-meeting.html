@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Join Meeting | IT Meeting Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #f5f3ff; color: #1a1a2e; overflow-x: hidden; width: 100%; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+        section { padding: 80px 0; position: relative; }
+        section:nth-child(even) { background: #ffffff; }
+        section:nth-child(odd) { background: #f5f3ff; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-badge { display: inline-block; background: #f9731620; color: #f97316; font-size: 0.8rem; font-weight: 600; padding: 6px 16px; border-radius: 30px; margin-bottom: 16px; letter-spacing: 1px; transition: all 0.3s ease; margin-top:45px}
+        .section-title { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.01em; color: #1e1b4b; margin-bottom: 16px; }
+        .section-subtitle { font-size: 1rem; color: #6c757d; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+        .join-btn { display: inline-flex; align-items: center; gap: 12px; background: #f97316; color: white; text-decoration: none; padding: 14px 32px; font-weight: 600; border-radius: 40px; transition: all 0.3s; border: none; cursor: pointer; }
+        .join-btn:hover { background: #ea580c; transform: translateY(-3px); gap: 15px; box-shadow: 0 10px 25px rgba(249,115,22,0.4); }
+        .btn-outline-white { background: transparent; border: 2px solid white; color: white; }
+        .btn-outline-white:hover { background: white; color: #f97316; }
+
+        /* SECTION 1: HERO with BG Video */
+        .join-hero { min-height: 85vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0.35; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1e1b4b, #312e81); opacity: 0.85; z-index: 1; }
+        .hero-content { position: relative; z-index: 2; color: white; }
+
+        /* SECTION 2: MEETING ID INPUT */
+        .meeting-card { background: white; border-radius: 28px; padding: 45px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.08); max-width: 700px; margin: 0 auto; }
+        .meeting-input-group { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+        .meeting-input { flex: 1; padding: 16px 20px; border: 2px solid #e2e8f0; border-radius: 60px; font-size: 1rem; font-family: inherit; transition: all 0.3s; min-width: 200px; }
+        .meeting-input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+        .meeting-input.error { border-color: #dc2626; background: #fef2f2; }
+        .error-text { color: #dc2626; font-size: 0.75rem; margin-top: 8px; display: none; text-align: left; }
+
+        /* SECTION 3: QUICK JOIN OPTIONS */
+        .quick-join-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .quick-join-card { background: white; padding: 35px 25px; text-align: center; border-radius: 24px; border: 1px solid #e2e8f0; transition: all 0.4s; cursor: pointer; }
+        .quick-join-card:hover { transform: translateY(-8px); border-color: #f97316; box-shadow: 0 20px 30px -15px rgba(249,115,22,0.15); }
+        .quick-join-card img { width: 60px; margin-bottom: 15px; }
+
+        /* SECTION 4: DEVICE CHECK */
+        .device-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .device-card { background: white; padding: 35px 25px; text-align: center; border-radius: 20px; transition: 0.3s; cursor: pointer; border: 1px solid #e2e8f0; }
+        .device-card:hover { transform: translateY(-5px); background: #f97316; color: white; }
+        .device-card:hover i { color: white; }
+        .device-card i { font-size: 2rem; color: #f97316; margin-bottom: 15px; display: block; }
+
+        /* SECTION 5: RECENT MEETINGS */
+        .recent-list { display: flex; flex-direction: column; gap: 15px; max-width: 700px; margin: 0 auto; }
+        .recent-item { background: white; padding: 20px 25px; border-radius: 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; transition: 0.3s; cursor: pointer; border: 1px solid #e2e8f0; }
+        .recent-item:hover { transform: translateX(8px); border-left: 3px solid #f97316; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* SECTION 6: FEATURES SHOWCASE */
+        .features-showcase { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; align-items: center; }
+        .features-showcase img { width: 100%; border-radius: 24px; }
+        .features-list { display: flex; flex-direction: column; gap: 25px; }
+        .feature-item { display: flex; gap: 15px; align-items: flex-start; }
+
+        /* SECTION 7: BROWSER SUPPORT */
+        .browser-grid { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+        .browser-item { text-align: center; padding: 20px; transition: 0.3s; cursor: pointer; }
+        .browser-item:hover { transform: translateY(-5px); }
+        .browser-icon { width: 80px; height: 80px; background: #f9731620; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; }
+
+        /* SECTION 8: TESTIMONIAL */
+        .testimonial-block { background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 28px; padding: 50px; text-align: center; color: white; }
+
+        /* SECTION 9: TROUBLESHOOTING with Images */
+        .troubleshoot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .troubleshoot-card { background: white; padding: 30px; border-radius: 20px; transition: 0.3s; border: 1px solid #e2e8f0; text-align: center; }
+        .troubleshoot-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .troubleshoot-card img { width: 60px; margin-bottom: 15px; }
+        .troubleshoot-card h3 { margin: 15px 0 10px; }
+
+        /* SECTION 10: CTA */
+        .cta-block { background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 28px; padding: 50px; text-align: center; color: white; }
+
+        /* Animations */
+        .animate-left, .animate-right, .animate-up, .animate-scale { opacity: 0; transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .animate-left { transform: translateX(-60px); }
+        .animate-right { transform: translateX(60px); }
+        .animate-up { transform: translateY(40px); }
+        .animate-scale { transform: scale(0.9); }
+        .animate-left.show, .animate-right.show, .animate-up.show, .animate-scale.show { opacity: 1; transform: translateX(0); transform: translateY(0); transform: scale(1); }
+
+        @media (max-width: 900px) {
+            section { padding: 60px 0; }
+            .section-title { font-size: 2rem; }
+            .quick-join-grid, .device-grid, .features-showcase, .troubleshoot-grid { grid-template-columns: 1fr; gap: 25px; }
+            .recent-item { flex-direction: column; text-align: center; border-radius: 20px; }
+            .meeting-input-group { flex-direction: column; }
+            .meeting-input { width: 100%; }
+            .browser-grid { gap: 20px; }
+            .browser-icon { width: 70px; height: 70px; }
+        }
+        @media (max-width: 600px) { 
+            .container { padding: 0 16px; }
+            .meeting-card { padding: 30px 20px; }
+            .testimonial-block { padding: 30px 20px; }
+            .cta-block { padding: 30px 20px; }
+            .troubleshoot-card { padding: 25px 20px; }
+        }
+
+        /* Back to Top Button - IT Meeting Services Theme */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #ea580c, #c2410c);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+.back-to-top i {
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<!-- SECTION 1: HERO with BG Video -->
+<div class="join-hero">
+    <video autoplay muted loop playsinline class="hero-video-bg">
+        <source src="itv4.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="animate-up" style="max-width: 600px;">
+            <span style="background: #f97316; padding: 4px 12px; font-size: 0.75rem; border-radius: 20px;">JOIN MEETING</span>
+            <h1 style="margin: 20px 0;">Connect Instantly<br>Start Collaborating</h1>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Join any meeting with a single click. No downloads required.</p>
+            <a href="404.html" class="join-btn">Join Now →</a>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: MEETING ID INPUT with Name Validation (Only Letters & Spaces) -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🔑 ENTER MEETING ID</span>
+        <h2 class="section-title">Join with Meeting ID</h2>
+        <p class="section-subtitle">Enter the 9-digit code provided by the meeting host</p>
+    </div>
+    <div class="meeting-card animate-scale">
+        <img src="its3.webp" alt="Video Call" style="width: 70px; margin: 0 auto 20px;">
+        <div class="meeting-input-group">
+            <div style="flex:1"><input type="text" id="meetingId" placeholder="Enter Meeting ID (e.g., 123-456-789)" class="meeting-input"><div id="meetingIdError" class="error-text">Please enter a valid Meeting ID</div></div>
+            <div style="flex:1"><input type="text" id="participantName" placeholder="Your Name " class="meeting-input"><div id="nameError" class="error-text">Please enter your name (letters and spaces only)</div></div>
+            <button id="joinMeetingBtn" class="join-btn">Join Meeting →</button>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.85rem; color:#6c757d;">No account required. Just enter the ID and your name to join.</p>
+    </div>
+</div>
+
+<!-- SECTION 3: QUICK JOIN OPTIONS -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">⚡ QUICK JOIN</span>
+        <h2 class="section-title">Join from Your Calendar</h2>
+        <p class="section-subtitle">One-click join from your scheduled meetings</p>
+    </div>
+    <div class="quick-join-grid">
+        <div class="quick-join-card animate-left"><img src="its4.webp" alt="Google Calendar"><h3>Google Calendar</h3><p>Join meetings directly from Calendar events</p><a href="404.html" style="color:#f97316;">Connect →</a></div>
+        <div class="quick-join-card animate-up"><img src="its5.webp" alt="Email"><h3>Email Invite</h3><p>Click the link from your email invitation</p><a href="404.html" style="color:#f97316;">Open Email →</a></div>
+        <div class="quick-join-card animate-right"><img src="its6.webp" alt="Slack"><h3>Slack Integration</h3><p>Join from Slack meeting reminders</p><a href="404.html" style="color:#f97316;">Connect Slack →</a></div>
+    </div>
+</div>
+
+<!-- SECTION 4: DEVICE CHECK -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🎤 DEVICE SETUP</span>
+        <h2 class="section-title">Test Your Audio & Video</h2>
+        <p class="section-subtitle">Make sure your microphone and camera are working before joining</p>
+    </div>
+    <div class="device-grid">
+        <div class="device-card animate-left"><i class="fas fa-microphone-alt"></i><h3>Microphone</h3><p>Test your mic</p><a href="404.html" style="color:black;">Test →</a></div>
+        <div class="device-card animate-up"><i class="fas fa-video"></i><h3>Camera</h3><p>Preview your video</p><a href="404.html" style="color:black;">Test →</a></div>
+        <div class="device-card animate-right"><i class="fas fa-volume-up"></i><h3>Speakers</h3><p>Test audio output</p><a href="404.html" style="color:black;">Test →</a></div>
+    </div>
+</div>
+
+<!-- SECTION 5: RECENT MEETINGS -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🕒 RECENT MEETINGS</span>
+        <h2 class="section-title">Join Recently Visited</h2>
+        <p class="section-subtitle">Quickly rejoin meetings you've attended recently</p>
+    </div>
+    <div class="recent-list">
+        <div class="recent-item animate-left"><div><strong>Product Strategy Review</strong><p style="font-size:0.8rem; color:#6c757d;">ID: 123-456-789 · Today 10:30 AM</p></div><button class="join-btn" style="padding: 8px 20px;">Join →</button></div>
+        <div class="recent-item animate-right"><div><strong>Engineering Standup</strong><p style="font-size:0.8rem; color:#6c757d;">ID: 987-654-321 · Yesterday 9:00 AM</p></div><button class="join-btn" style="padding: 8px 20px;">Join →</button></div>
+        <div class="recent-item animate-left"><div><strong>Client Demo</strong><p style="font-size:0.8rem; color:#6c757d;">ID: 456-789-123 · Apr 8, 2026</p></div><button class="join-btn" style="padding: 8px 20px;">Join →</button></div>
+    </div>
+</div>
+
+<br><br>
+
+<!-- SECTION 6: FEATURES SHOWCASE -->
+<div class="container">
+    <div class="features-showcase">
+        <div class="animate-left"><img src="its7.webp" alt="HD Video Meeting"></div>
+        <div class="animate-right"><h2>HD Video & Audio</h2><div class="features-list"><div class="feature-item"><i class="fas fa-check-circle" style="color:#f97316;"></i><div><strong>Crystal Clear HD Video</strong><p>1080p video quality</p></div></div><div class="feature-item"><i class="fas fa-check-circle" style="color:#f97316;"></i><div><strong>Noise Cancellation</strong><p>AI-powered background noise removal</p></div></div><div class="feature-item"><i class="fas fa-check-circle" style="color:#f97316;"></i><div><strong>Screen Sharing</strong><p>Share your screen with one click</p></div></div><a href="404.html" class="join-btn" style="margin-top:20px;">Learn More →</a></div></div>
+    </div>
+</div>
+
+<!-- SECTION 7: BROWSER SUPPORT -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🌐 BROWSER SUPPORT</span>
+        <h2 class="section-title">Works on Any Browser</h2>
+        <p class="section-subtitle">No downloads required — join directly from your browser</p>
+    </div>
+    <div class="browser-grid">
+        <div class="browser-item animate-left"><div class="browser-icon"><i class="fab fa-chrome fa-2x" style="color:#f97316;"></i></div><h4>Chrome</h4><p style="font-size:0.8rem;">Recommended</p></div>
+        <div class="browser-item animate-up"><div class="browser-icon"><i class="fab fa-firefox fa-2x" style="color:#f97316;"></i></div><h4>Firefox</h4><p style="font-size:0.8rem;">Supported</p></div>
+        <div class="browser-item animate-up"><div class="browser-icon"><i class="fab fa-safari fa-2x" style="color:#f97316;"></i></div><h4>Safari</h4><p style="font-size:0.8rem;">Supported</p></div>
+        <div class="browser-item animate-right"><div class="browser-icon"><i class="fab fa-edge fa-2x" style="color:#f97316;"></i></div><h4>Edge</h4><p style="font-size:0.8rem;">Supported</p></div>
+    </div>
+</div>
+
+<!-- SECTION 8: TESTIMONIAL -->
+<div class="container">
+    <div class="testimonial-block animate-scale">
+        <i class="fas fa-quote-left" style="font-size: 2.5rem; opacity: 0.5;"></i>
+        <p style="font-size: 1.2rem; margin: 20px 0;">"The easiest way to join meetings. No downloads, no hassle — just click and connect."</p>
+        <h4>— David Chen, CTO</h4>
+        <p style="opacity: 0.8;">Global Finance Group</p>
+        <a href="404.html" style="color: #f97316; margin-top: 20px; display: inline-block;">Read Case Study →</a>
+    </div>
+</div>
+
+<!-- SECTION 9: TROUBLESHOOTING with Images -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🔧 NEED HELP?</span>
+        <h2 class="section-title">Troubleshooting</h2>
+        <p class="section-subtitle">Common issues and how to fix them</p>
+    </div>
+    <div class="troubleshoot-grid">
+        <div class="troubleshoot-card animate-left"><img src="its8.webp" alt="Microphone Issue"><h3>Microphone not working?</h3><p>Check browser permissions and select correct input device</p><a href="404.html" style="color:#f97316;">Learn More →</a></div>
+        <div class="troubleshoot-card animate-right"><img src="its9.webp" alt="Camera Issue"><h3>Camera not detected?</h3><p>Allow camera access in your browser settings</p><a href="404.html" style="color:#f97316;">Learn More →</a></div>
+    </div>
+</div>
+<br><br>
+<!-- SECTION 10: FINAL CTA -->
+<div class="container" style="margin-bottom: 80px;">
+    <div class="cta-block animate-scale">
+        <h2>Ready to Join a Meeting?</h2>
+        <p style="margin: 20px 0;">Enter your meeting ID above or schedule a new meeting</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="404.html" class="join-btn" style="background: white; color:#f97316;">Schedule New Meeting →</a>
+            <a href="404.html" class="join-btn btn-outline-white">Learn More →</a>
+        </div>
+    </div>
+</div>
+
+<button id="backToTopBtn" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<div id="footer-placeholder"></div>
+
+<script>
+    // Join Meeting Button Validation - Inline Error Messages (No Popups)
+    const joinBtn = document.getElementById('joinMeetingBtn');
+    const meetingIdInput = document.getElementById('meetingId');
+    const participantNameInput = document.getElementById('participantName');
+    const meetingIdError = document.getElementById('meetingIdError');
+    const nameError = document.getElementById('nameError');
+
+    function validateMeetingId(id) {
+        return id.length >= 5;
+    }
+
+    // Name validation: only letters and spaces allowed
+    function validateName(name) {
+        const nameRegex = /^[A-Za-z\s]+$/;
+        return name.trim().length >= 2 && nameRegex.test(name);
+    }
+
+    // Restrict name input to only letters and spaces
+    participantNameInput.addEventListener('input', function(e) {
+        this.value = this.value.replace(/[^A-Za-z\s]/g, '');
+    });
+
+    joinBtn.addEventListener('click', function() {
+        let isValid = true;
+        const meetingId = meetingIdInput.value.trim();
+        const participantName = participantNameInput.value.trim();
+
+        // Meeting ID validation
+        if (!meetingId) {
+            meetingIdInput.classList.add('error');
+            meetingIdError.style.display = 'block';
+            meetingIdError.textContent = 'Please enter a Meeting ID';
+            isValid = false;
+        } else if (!validateMeetingId(meetingId)) {
+            meetingIdInput.classList.add('error');
+            meetingIdError.style.display = 'block';
+            meetingIdError.textContent = 'Please enter a valid Meeting ID (minimum 5 characters)';
+            isValid = false;
+        } else {
+            meetingIdInput.classList.remove('error');
+            meetingIdError.style.display = 'none';
+        }
+
+        // Name validation
+        if (!participantName) {
+            participantNameInput.classList.add('error');
+            nameError.style.display = 'block';
+            nameError.textContent = 'Please enter your name';
+            isValid = false;
+        } else if (!validateName(participantName)) {
+            participantNameInput.classList.add('error');
+            nameError.style.display = 'block';
+            nameError.textContent = 'Please enter a valid name (letters and spaces only)';
+            isValid = false;
+        } else {
+            participantNameInput.classList.remove('error');
+            nameError.style.display = 'none';
+        }
+
+        if (isValid) {
+            window.location.href = '404.html';
+        }
+    });
+
+    // Clear errors on input
+    meetingIdInput.addEventListener('input', function() {
+        this.classList.remove('error');
+        meetingIdError.style.display = 'none';
+    });
+    participantNameInput.addEventListener('input', function() {
+        this.classList.remove('error');
+        nameError.style.display = 'none';
+    });
+
+    // Recent Meeting Join Buttons
+    document.querySelectorAll('.recent-item .join-btn').forEach(btn => {
+        btn.addEventListener('click', function() { window.location.href = '404.html'; });
+    });
+
+    // Device Card Buttons
+    document.querySelectorAll('.device-card a').forEach(link => {
+        link.addEventListener('click', function(e) { e.preventDefault(); window.location.href = '404.html'; });
+    });
+
+    // Quick Join Cards
+    document.querySelectorAll('.quick-join-card a').forEach(link => {
+        link.addEventListener('click', function(e) { e.preventDefault(); window.location.href = '404.html'; });
+    });
+
+    // Scroll Animation
+    const animateElements = document.querySelectorAll('.animate-left, .animate-right, .animate-up, .animate-scale');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    animateElements.forEach(el => observer.observe(el));
+
+    // Header/Footer loading
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header-placeholder').innerHTML=d; initHeader();}).catch(e=>console.log('Header error'));
+        fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer-placeholder').innerHTML=d; initFooter();}).catch(e=>console.log('Footer error'));
+    });
+
+    function initHeader() {
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (hamburgerBtn && mobileMenu) {
+            hamburgerBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+        }
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                if (page) window.location.href = page + '.html';
+            });
+        });
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) loginBtn.addEventListener('click', () => window.location.href = 'login.html');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        if (getStartedBtn) getStartedBtn.addEventListener('click', () => window.location.href = 'signup.html');
+        const logoSect = document.querySelector('.logo-section');
+        if (logoSect) logoSect.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'index.html'; });
+    }
+
+    function initFooter() {
+        const subscribeBtn = document.getElementById('footerSubscribeBtn');
+        const emailInput = document.getElementById('footerEmail');
+        const emailError = document.getElementById('footerEmailError');
+        if (subscribeBtn && emailInput && emailError) {
+            subscribeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                if (!email) {
+                    emailError.classList.add('show');
+                    emailError.textContent = 'Please enter your email address';
+                    emailInput.classList.add('error');
+                } else if (!emailRegex.test(email)) {
+                    emailError.classList.add('show');
+                    emailError.textContent = 'Please enter a valid email address';
+                    emailInput.classList.add('error');
+                } else {
+                    emailError.classList.remove('show');
+                    emailInput.classList.remove('error');
+                    window.location.href = '404.html';
+                }
+            });
+            emailInput.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    emailError.classList.remove('show');
+                    this.classList.remove('error');
+                }
+            });
+        }
+    }
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (hamburgerBtn && mobileMenu) {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+
+    // Back to Top Button Functionality
+(function() {
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    
+    if (!backToTopBtn) return;
+    
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    
+    // Smooth scroll to top when clicked
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+})();
+</script>
+</body>
+</html>

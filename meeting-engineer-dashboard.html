@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Meeting Engineer | IT Meeting Services Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f3ff;
+      color: #1a1a2e;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Header Navbar - Indigo Theme */
+    .header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Logo Section */
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-area img {
+      height: 65px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .logo-text span {
+      color: #f97316;
+    }
+
+    /* Navigation Buttons */
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.3s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .nav-btn i {
+      margin-right: 8px;
+      color: #f97316;
+    }
+
+    .nav-btn:hover {
+      background: rgba(249, 115, 22, 0.2);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #f97316;
+      color: white;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+    }
+
+    .nav-btn.active i {
+      color: white;
+    }
+
+    /* Right Actions */
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-shrink: 0;
+    }
+
+    .back-home-btn, .back-login-btn {
+      background: transparent;
+      border: 1.5px solid #f97316;
+      padding: 8px 20px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .back-home-btn {
+      background: transparent;
+      color: #f97316;
+    }
+
+    .back-home-btn:hover {
+      background: #f97316;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .back-login-btn {
+      background: #f97316;
+      color: white;
+      border-color: #f97316;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+    }
+
+    .back-login-btn:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Dashboard Title */
+    .dashboard-title {
+      margin-bottom: 24px;
+      border-left: 5px solid #f97316;
+      padding-left: 20px;
+    }
+
+    .dashboard-title h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e1b4b;
+    }
+
+    .dashboard-title p {
+      color: #6c757d;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      background: linear-gradient(135deg, #1e1b4b10, #312e8110);
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(249, 115, 22, 0.2);
+    }
+
+    .welcome-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e1b4b;
+    }
+
+    .welcome-section p {
+      color: #6c757d;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Stats Cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 1px solid rgba(249, 115, 22, 0.15);
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(249, 115, 22, 0.15);
+      border-color: #f97316;
+    }
+
+    .stat-icon {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #f9731620, #ea580c20);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #f97316;
+    }
+
+    .stat-content h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #f97316;
+    }
+
+    .stat-content p {
+      color: #6c757d;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* Quick Stats Bar */
+    .quick-stats-bar {
+      background: white;
+      border-radius: 60px;
+      padding: 16px 28px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .quick-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-stat-label {
+      color: #6c757d;
+      font-size: 0.85rem;
+    }
+
+    .quick-stat-value {
+      font-weight: 700;
+      background: #f9731610;
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #f97316;
+    }
+
+    /* Charts Row */
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      width: 100%;
+    }
+
+    .chart-card h3 {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #1e1b4b;
+    }
+
+    .chart-card h3 i {
+      color: #f97316;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 200px;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto !important;
+      width: 100% !important;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e1b4b;
+    }
+
+    .section-header a {
+      color: #f97316;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    /* Engineering Cards - Meeting Engineer Focused */
+    .engineer-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .engineer-item {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 20px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .engineer-item:hover {
+      border-color: #f97316;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.1);
+    }
+
+    .engineer-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .engineer-id {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e1b4b;
+    }
+
+    .engineer-badge {
+      background: #f9731610;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #f97316;
+      font-weight: 600;
+    }
+
+    .engineer-badge.critical { background: #fee2e2; color: #dc2626; }
+    .engineer-badge.warning { background: #fef3c7; color: #d97706; }
+    .engineer-badge.success { background: #dcfce7; color: #15803d; }
+
+    .engineer-desc {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-bottom: 12px;
+    }
+
+    .engineer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .engineer-time {
+      font-weight: 600;
+      color: #f97316;
+      font-size: 0.8rem;
+    }
+
+    /* Right Column Cards */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e1b4b;
+    }
+
+    .metric-list {
+      list-style: none;
+    }
+
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .metric-item:last-child {
+      border-bottom: none;
+    }
+
+    .metric-name {
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .metric-value {
+      font-weight: 600;
+      color: #f97316;
+      font-size: 0.85rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      background: #f5f3ff;
+      border: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      color: #1e1b4b;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn i {
+      color: #f97316;
+    }
+
+    .action-btn:hover {
+      background: #f97316;
+      color: white;
+      border-color: #f97316;
+      transform: translateY(-2px);
+    }
+
+    /* Content Sections */
+    .content-section {
+      display: block;
+    }
+
+    .content-section.hidden {
+      display: none;
+    }
+
+    /* Enhanced Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .enhanced-card {
+      background: linear-gradient(135deg, #f5f3ff, #ffffff);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #ea580c);
+      border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .header-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+      .logo-area { justify-content: center; }
+      .nav-links { justify-content: center; }
+      .right-actions { justify-content: center; }
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .logo-area img { height: 55px; }
+      .logo-text { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .charts-row { grid-template-columns: 1fr; }
+      .chart-container { min-height: 220px; }
+      .quick-stats-bar { flex-direction: column; border-radius: 24px; align-items: stretch; gap: 12px; }
+      .quick-stat-item { justify-content: space-between; }
+      .nav-btn { padding: 8px 14px; font-size: 12px; }
+      .logo-area img { height: 78px; }
+      .logo-text { font-size: 1.2rem; }
+      .dashboard-title h1 { font-size: 22px; }
+      .engineer-meta { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Back to Top Button - IT Meeting Services Theme */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #ea580c, #c2410c);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+.back-to-top i {
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-container">
+    <a href="home.html" class="logo-area">
+      <img src="logo2.webp" alt="Stackly IT" onerror="this.src=''">
+    </a>
+    <div class="nav-links">
+      <button class="nav-btn active" data-section="dashboard"><i class="fas fa-chart-line"></i> Dashboard</button>
+      <button class="nav-btn" data-section="deployments"><i class="fas fa-rocket"></i> Deployments</button>
+      <button class="nav-btn" data-section="pipelines"><i class="fas fa-code-branch"></i> Pipelines</button>
+      <button class="nav-btn" data-section="containers"><i class="fas fa-cubes"></i> Containers</button>
+      <button class="nav-btn" data-section="monitoring"><i class="fas fa-chart-bar"></i> Monitoring</button>
+      <!-- <button class="nav-btn" data-section="settings"><i class="fas fa-cog"></i> Settings</button> -->
+    </div>
+    <div class="right-actions">
+      <button class="back-home-btn" id="backHomeBtn"><i class="fas fa-home"></i> Back to Home</button>
+      <button class="back-login-btn" id="backLoginBtn"><i class="fas fa-sign-out-alt"></i> Back to Login</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="dashboard-title">
+    <h1>⚙️ Meeting Engineer Dashboard</h1>
+    <p>Monitor system health, deployments, pipelines, and container infrastructure</p>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div id="dashboard-section" class="content-section">
+    <div class="welcome-section">
+      <h2>Welcome back, Meeting Engineer! 👨‍💻</h2>
+      <p>System health: 98.7% · 3 active alerts · Last deployment: 12 min ago</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-rocket"></i></div><div class="stat-content"><h3 id="statDeployments">847</h3><p>Total Deployments</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-cubes"></i></div><div class="stat-content"><h3 id="statPods">1,247</h3><p>Active Pods</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-code-branch"></i></div><div class="stat-content"><h3 id="statPipelines">234</h3><p>Pipeline Runs</p></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-content"><h3 id="statSuccess">98.5%</h3><p>Success Rate</p></div></div>
+    </div>
+
+    <div class="quick-stats-bar">
+      <div class="quick-stat-item"><span class="quick-stat-label">Build Queue</span><span class="quick-stat-value" id="quickQueue">3</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Avg Build Time</span><span class="quick-stat-value" id="quickBuild">4.2 min</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">Container Health</span><span class="quick-stat-value" id="quickHealth">98%</span></div>
+      <div class="quick-stat-item"><span class="quick-stat-label">API Latency</span><span class="quick-stat-value" id="quickLatency">142 ms</span></div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card"><h3><i class="fas fa-chart-line"></i> Deployment Frequency (Last 7d)</h3><div class="chart-container"><canvas id="deployChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-pie"></i> Deployment Status</h3><div class="chart-container"><canvas id="statusChart"></canvas></div></div>
+      <div class="chart-card"><h3><i class="fas fa-chart-bar"></i> Build Times by Service</h3><div class="chart-container"><canvas id="buildChart"></canvas></div></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div>
+        <div class="section-header"><h2>📦 Recent Deployments</h2><a href="404.html">View All <i class="fas fa-arrow-right"></i></a></div>
+        <div class="engineer-cards">
+          <div class="engineer-item">
+            <div class="engineer-header">
+              <span class="engineer-id">#DEP-2345</span>
+              <span class="engineer-badge warning">IN PROGRESS</span>
+            </div>
+            <div class="engineer-desc">Meeting Service v2.4.0 - Rolling update to production</div>
+            <div class="engineer-meta">
+              <span class="engineer-time">Started: 10:30 AM</span>
+              <span>Progress: 65% · Canary: 25%</span>
+            </div>
+          </div>
+          <div class="engineer-item">
+            <div class="engineer-header">
+              <span class="engineer-id">#DEP-2346</span>
+              <span class="engineer-badge success">SUCCESS</span>
+            </div>
+            <div class="engineer-desc">Recording Service hotfix - Fixed storage issue</div>
+            <div class="engineer-meta">
+              <span class="engineer-time">Completed: 2h ago</span>
+              <span>Duration: 4.2 min · Rollback: None</span>
+            </div>
+          </div>
+          <div class="engineer-item">
+            <div class="engineer-header">
+              <span class="engineer-id">#DEP-2347</span>
+              <span class="engineer-badge critical">FAILED</span>
+            </div>
+            <div class="engineer-desc">Transcoding Service - Integration test failure</div>
+            <div class="engineer-meta">
+              <span class="engineer-time">Failed: 1h ago</span>
+              <span>Cause: test timeout · Investigating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="info-card"><h3><i class="fas fa-microchip"></i> Resource Usage</h3><div class="metric-item"><span class="metric-name">CPU Utilization</span><span class="metric-value">42%</span></div><div class="metric-item"><span class="metric-name">Memory Usage</span><span class="metric-value">38%</span></div><div class="metric-item"><span class="metric-name">Disk I/O</span><span class="metric-value">23%</span></div><div class="metric-item"><span class="metric-name">Network In/Out</span><span class="metric-value">1.2 Gbps</span></div></div>
+        <div class="info-card"><h3><i class="fas fa-code-branch"></i> Pipeline Status</h3><div class="metric-item"><span class="metric-name">CI / Build</span><span class="metric-value">✅ Passing</span></div><div class="metric-item"><span class="metric-name">Unit Tests</span><span class="metric-value">✅ 342 passed</span></div><div class="metric-item"><span class="metric-name">Integration Tests</span><span class="metric-value">⚠️ 2 flaky</span></div><div class="metric-item"><span class="metric-name">Security Scan</span><span class="metric-value">✅ 0 critical</span></div></div>
+        <div class="info-card"><h3><i class="fas fa-bolt"></i> Quick Actions</h3><div class="action-buttons"><a href="404.html" class="action-btn"><i class="fas fa-rocket"></i> New Deployment</a><a href="404.html" class="action-btn"><i class="fas fa-code-branch"></i> Trigger Pipeline</a><a href="404.html" class="action-btn"><i class="fas fa-chart-line"></i> View Metrics</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deployments Section -->
+  <div id="deployments-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>🚀 Deployment History</h1><p>Recent deployments across all environments</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Production Deploys</h3><p>Last 30 days: 127 · Success Rate: 98.4% · Avg Duration: 6.2 min</p><div class="progress-bar"><div class="progress-fill" style="width:98%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+      <div class="enhanced-card"><h3>Staging Deploys</h3><p>Last 30 days: 234 · Success Rate: 99.1% · Avg Duration: 4.5 min</p><div class="progress-bar"><div class="progress-fill" style="width:99%"></div></div><a href="404.html" class="action-btn" style="margin-top:12px;">View Details</a></div>
+    </div>
+  </div>
+
+  <!-- Pipelines Section -->
+  <div id="pipelines-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>🔄 CI/CD Pipelines</h1><p>GitHub Actions, Jenkins, and ArgoCD workflows</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Pipeline Health</h3><p>Success Rate: 97.8% · Avg Duration: 4.2 min · Queue: 3 waiting</p><div class="progress-bar"><div class="progress-fill" style="width:98%"></div></div><a href="404.html" class="action-btn">View Pipelines</a></div>
+      <div class="enhanced-card"><h3>Test Coverage</h3><p>Unit: 89% · Integration: 76% · E2E: 68%</p><div class="progress-bar"><div class="progress-fill" style="width:89%"></div></div><a href="404.html" class="action-btn">View Coverage</a></div>
+    </div>
+  </div>
+
+  <!-- Containers Section -->
+  <div id="containers-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>🐳 Container Orchestration</h1><p>Kubernetes clusters, pods, and service mesh</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>K8s Cluster Status</h3><p>Nodes: 48 · Pods: 1,247 · Namespaces: 12 · Services: 89</p><div class="progress-bar"><div class="progress-fill" style="width:96%"></div></div><a href="404.html" class="action-btn">Manage Cluster</a></div>
+      <div class="enhanced-card"><h3>Image Registry</h3><p>Images: 2,345 · Vulnerabilities: 12 (high) · 0 critical</p><div class="progress-bar"><div class="progress-fill" style="width:94%"></div></div><a href="404.html" class="action-btn">Scan Registry</a></div>
+    </div>
+  </div>
+
+  <!-- Monitoring Section -->
+  <div id="monitoring-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>📊 System Monitoring</h1><p>Prometheus metrics, Grafana dashboards, and alerting</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Alert Summary</h3><p>Critical: 0 · Warning: 3 · Info: 12 · Resolved: 45</p><div class="progress-bar"><div class="progress-fill" style="width:94%"></div></div><a href="404.html" class="action-btn">View Alerts</a></div>
+      <div class="enhanced-card"><h3>SLO Performance</h3><p>API Availability: 99.99% · Latency (p99): 142ms</p><div class="progress-bar"><div class="progress-fill" style="width:99%"></div></div><a href="404.html" class="action-btn">View SLOs</a></div>
+    </div>
+  </div>
+
+  <!-- Settings Section -->
+  <div id="settings-section" class="content-section hidden">
+    <div class="dashboard-title"><h1>⚙️ Engineer Settings</h1><p>Configure deployment and pipeline preferences</p></div>
+    <div class="grid-2">
+      <div class="enhanced-card"><h3>Profile</h3><p>engineer@stacklyit.com · MFA: Enabled · SSH keys: 2</p><a href="404.html" class="action-btn">Edit Profile</a></div>
+      <div class="enhanced-card"><h3>Notifications</h3><p>Deployments: Slack · Incidents: PagerDuty · Email: Daily</p><a href="404.html" class="action-btn">Configure Alerts</a></div>
+    </div>
+  </div>
+</main>
+
+<button id="backToTopBtn" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const pieColors = ['#f97316', '#ea580c', '#c2410c', '#fdba74'];
+    const barColors = ['#f97316', '#ea580c', '#c2410c', '#fdba74', '#ffedd5'];
+    
+    // Deployment Frequency Chart
+    const deployCtx = document.getElementById('deployChart').getContext('2d');
+    let deployChart = new Chart(deployCtx, { 
+      type: 'line', 
+      data: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 
+        datasets: [{ label: 'Deployments', data: [12, 15, 18, 22, 28, 10, 8], borderColor: '#f97316', backgroundColor: 'rgba(249,115,22,0.1)', tension: 0.4, fill: true, borderWidth: 3 }] }, 
+      options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } } 
+    });
+    
+    // Deployment Status Pie Chart
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    let statusChart = new Chart(statusCtx, { 
+      type: 'pie', 
+      data: { labels: ['Success', 'Failed', 'In Progress'], 
+        datasets: [{ data: [234, 12, 8], backgroundColor: pieColors, borderWidth: 0 }] }, 
+      options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } } 
+    });
+    
+    // Build Times Bar Chart
+    const buildCtx = document.getElementById('buildChart').getContext('2d');
+    let buildChart = new Chart(buildCtx, { 
+      type: 'bar', 
+      data: { labels: ['Meeting Service', 'Recording', 'Transcoding', 'Auth Service'], 
+        datasets: [{ label: 'Build Time (min)', data: [4.2, 3.8, 5.1, 3.2], backgroundColor: barColors, borderRadius: 10, barPercentage: 0.7 }] }, 
+      options: { responsive: true, maintainAspectRatio: true, aspectRatio: 1.5, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } } 
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+      deployChart.resize();
+      statusChart.resize();
+      buildChart.resize();
+    });
+
+    // Live updates simulation
+    function updateCharts() {
+      deployChart.data.datasets[0].data = [12, 15, 18, 22, 28, 10, 8].map(v => v + Math.floor(Math.random() * 6) - 3);
+      deployChart.update();
+      statusChart.data.datasets[0].data = [234, 12, 8].map(v => v + Math.floor(Math.random() * 10) - 5);
+      statusChart.update();
+      buildChart.data.datasets[0].data = [4.2, 3.8, 5.1, 3.2].map(v => (v + (Math.random() * 1 - 0.5)).toFixed(1));
+      buildChart.update();
+      
+      document.getElementById('statDeployments').textContent = Math.floor(Math.random() * 200) + 700;
+      document.getElementById('statPods').textContent = Math.floor(Math.random() * 300) + 1000;
+      document.getElementById('statPipelines').textContent = Math.floor(Math.random() * 100) + 180;
+      document.getElementById('statSuccess').textContent = (Math.random() * 2 + 97.5).toFixed(1) + '%';
+      document.getElementById('quickQueue').textContent = Math.floor(Math.random() * 8) + 1;
+      document.getElementById('quickBuild').textContent = (Math.random() * 3 + 3).toFixed(1) + ' min';
+      document.getElementById('quickHealth').textContent = (Math.random() * 3 + 96).toFixed(1) + '%';
+      document.getElementById('quickLatency').textContent = Math.floor(Math.random() * 100) + 100 + ' ms';
+    }
+    setInterval(updateCharts, 8000);
+
+    // Navigation
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = {
+      dashboard: document.getElementById('dashboard-section'),
+      deployments: document.getElementById('deployments-section'),
+      pipelines: document.getElementById('pipelines-section'),
+      containers: document.getElementById('containers-section'),
+      monitoring: document.getElementById('monitoring-section'),
+      settings: document.getElementById('settings-section')
+    };
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        navBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const section = this.getAttribute('data-section');
+        Object.values(sections).forEach(s => { if (s) s.classList.add('hidden'); });
+        if (sections[section]) {
+          sections[section].classList.remove('hidden');
+        }
+      });
+    });
+
+    document.getElementById('backHomeBtn').addEventListener('click', () => window.location.href = 'home.html');
+    document.getElementById('backLoginBtn').addEventListener('click', () => window.location.href = 'login.html');
+  });
+
+  // Back to Top Button Functionality
+(function() {
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    
+    if (!backToTopBtn) return;
+    
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    
+    // Smooth scroll to top when clicked
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>404 · Meeting Not Found | Stackly IT Meeting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated floating particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      animation: pulseBg 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseBg {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background: white;
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(249, 115, 22, 0.2);
+      animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 60px -12px rgba(249, 115, 22, 0.25);
+      border-color: rgba(249, 115, 22, 0.4);
+    }
+
+    .meeting-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      animation: pulseIcon 2s ease-in-out infinite, rotateIcon 8s linear infinite;
+    }
+
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(249, 115, 22, 0); }
+    }
+
+    @keyframes rotateIcon {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .meeting-icon i { font-size: 2.5rem; color: #f97316; animation: iconGlow 2s ease-in-out infinite; }
+
+    @keyframes iconGlow {
+      0%, 100% { text-shadow: 0 0 5px rgba(249, 115, 22, 0.5); }
+      50% { text-shadow: 0 0 20px rgba(249, 115, 22, 0.8); }
+    }
+
+    .four04 {
+      font-size: 80px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f97316, #fdba74);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      margin-bottom: 8px;
+      animation: bounce404 2s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes bounce404 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h2 { 
+      font-size: 24px; 
+      font-weight: 700; 
+      color: #1e1b4b; 
+      margin-bottom: 12px;
+      animation: fadeInLeft 0.6s ease-out 0.2s both;
+    }
+
+    p { 
+      font-size: 14px; 
+      color: #6c757d; 
+      margin-bottom: 28px; 
+      line-height: 1.5;
+      animation: fadeInRight 0.6s ease-out 0.3s both;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.1);
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #f97316;
+      margin-bottom: 20px;
+      border: 1px solid rgba(249, 115, 22, 0.2);
+      animation: fadeInDown 0.5s ease-out 0.1s both;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      animation: fadeInUp 0.6s ease-out 0.4s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn:hover::before { left: 100%; }
+
+    .btn-home { background: #f97316; color: white; }
+    .btn-home:hover { background: #ea580c; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4); }
+    .btn-prev { background: transparent; border: 1.5px solid #f97316; color: #f97316; }
+    .btn-prev:hover { background: rgba(249, 115, 22, 0.1); transform: translateY(-3px); }
+
+    .quick-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid #eef2ff;
+      animation: fadeInUp 0.6s ease-out 0.5s both;
+    }
+
+    .quick-link {
+      color: #8b9cb0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .quick-link i { font-size: 0.7rem; color: #f97316; transition: transform 0.3s ease; }
+    .quick-link:hover { color: #f97316; transform: translateY(-3px); }
+    .quick-link:hover i { transform: translateX(3px); }
+
+    @media (max-width: 500px) {
+      .container { padding: 1.8rem 1.2rem; }
+      .four04 { font-size: 60px; }
+      h2 { font-size: 20px; }
+      .btn { padding: 10px 18px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="meeting-icon"><i class="fas fa-video"></i></div>
+    <div class="status-badge"><i class="fas fa-exclamation-triangle"></i> MEETING ERROR</div>
+    <div class="four04">404</div>
+    <h2>Meeting Room Not Found</h2>
+    <p>The meeting link is invalid or has expired. Please check the meeting ID or contact the host.</p>
+    
+    <div class="button-group">
+      <a href="home.html" class="btn btn-home"><i class="fas fa-home"></i> Home</a>
+      <a href="javascript:history.back()" class="btn btn-prev"><i class="fas fa-arrow-left"></i> Go Back</a>
+    </div>
+    
+    <div class="quick-links">
+      <!-- <a href="schedule-meeting.html" class="quick-link"><i class="fas fa-calendar"></i> Schedule</a> -->
+      <!-- <a href="join-meeting.html" class="quick-link"><i class="fas fa-video"></i> Join</a> -->
+      <a href="javascript:void(0)" onclick="showReport()" class="quick-link"><i class="fas fa-bug"></i> Report</a>
+    </div>
+  </div>
+
+  <script>
+    function showReport() {
+      alert('🔧 Report Issue\n\nMeeting URL: ' + window.location.href + '\n\nOur IT team will investigate.');
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); window.history.back(); }
+    });
+  </script>
+</body>
+</html>

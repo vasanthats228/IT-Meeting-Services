@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>IT Meeting Services | Stackly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #1a1a2e;
+            overflow-x: hidden;
+        }
+
+        /* Preloader Container */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Animated Ring */
+        .loader-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+        }
+
+        .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: #f97316;
+            animation: spin 1s linear infinite;
+        }
+
+        .ring:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: #fdba74;
+            animation: spin 1.2s linear infinite reverse;
+        }
+
+        .ring:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: #ffedd5;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Logo/Icon */
+        .loader-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #f97316;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        /* Text */
+        .loader-text {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .main-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff, #f97316, #fdba74);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShine 1.5s linear infinite;
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .sub-text {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 280px;
+            margin: 30px auto 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f97316, #fdba74);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            font-family: monospace;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #f97316;
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 3s infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 0.6;
+                transform: translateY(-40px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.5);
+            }
+        }
+
+        /* Status Messages */
+        .status-messages {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            min-height: 40px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #f97316;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+    <div class="particles" id="particles"></div>
+    
+    <div style="text-align: center; position: relative; z-index: 10;">
+        <!-- Animated Rings -->
+        <div class="loader-ring">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="loader-icon">
+                <i class="fas fa-video"></i>
+            </div>
+        </div>
+
+        <!-- Text -->
+        <div class="loader-text">
+            <div class="main-text">IT MEETING SERVICES</div>
+            <div class="sub-text">ENTERPRISE VIDEO CONFERENCING</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressPercent">0%</div>
+        </div>
+
+        <!-- Status Messages -->
+        <div class="status-messages" id="statusMsg">
+            <span class="status-dot"></span> Initializing secure connection...
+        </div>
+    </div>
+</div>
+
+<!-- Main Content (Hidden until preloader finishes) -->
+<div id="main-content" style="opacity: 0; transition: opacity 0.5s ease;">
+    <!-- Your website content will go here -->
+</div>
+
+<script>
+    (function() {
+        const preloader = document.getElementById('preloader');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const statusMsg = document.getElementById('statusMsg');
+        const mainContent = document.getElementById('main-content');
+
+        // Status messages for different stages
+        const statusMessages = [
+            { progress: 5, message: 'Initializing secure connection...' },
+            { progress: 15, message: 'Loading meeting modules...' },
+            { progress: 30, message: 'Configuring video infrastructure...' },
+            { progress: 45, message: 'Establishing WebRTC connection...' },
+            { progress: 60, message: 'Loading AI transcripts engine...' },
+            { progress: 75, message: 'Setting up recording service...' },
+            { progress: 90, message: 'Almost ready...' },
+            { progress: 95, message: 'Finalizing setup...' },
+            { progress: 100, message: 'Redirecting to dashboard...' }
+        ];
+
+        let progress = 0;
+        let currentIndex = 0;
+        
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.animationDuration = 2 + Math.random() * 2 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Update status message based on progress
+        function updateStatus(currentProgress) {
+            for (let i = statusMessages.length - 1; i >= 0; i--) {
+                if (currentProgress >= statusMessages[i].progress) {
+                    if (currentIndex !== i) {
+                        currentIndex = i;
+                        statusMsg.innerHTML = `<span class="status-dot"></span> ${statusMessages[i].message}`;
+                    }
+                    break;
+                }
+            }
+        }
+
+        // Simulate loading progress
+        const interval = setInterval(function() {
+            // Random increment between 2-6%
+            const increment = Math.floor(Math.random() * 5) + 2;
+            progress += increment;
+            
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                
+                // Update final status
+                statusMsg.innerHTML = `<span class="status-dot"></span> Redirecting to dashboard...`;
+                
+                // Fade out preloader and show content
+                setTimeout(function() {
+                    preloader.classList.add('fade-out');
+                    
+                    // Redirect to home page after preloader fades
+                    setTimeout(function() {
+                        window.location.href = 'home.html';
+                    }, 800);
+                }, 500);
+            }
+            
+            // Update UI
+            progressFill.style.width = progress + '%';
+            progressPercent.textContent = progress + '%';
+            updateStatus(progress);
+            
+        }, 100);
+
+        // Create particles on load
+        createParticles();
+        
+        // Fallback redirect (10 seconds max)
+        setTimeout(function() {
+            if (progress < 100) {
+                window.location.href = 'home.html';
+            }
+        }, 10000);
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>IT Meeting Services - Schedule Meeting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #f5f3ff; color: #1a1a2e; overflow-x: hidden; width: 100%; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+        section { padding: 80px 0; position: relative; }
+        section:nth-child(even) { background: #ffffff; }
+        section:nth-child(odd) { background: #f5f3ff; }
+
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-badge { display: inline-block; background: #f9731620; color: #f97316; font-size: 0.8rem; font-weight: 600; padding: 6px 16px; border-radius: 30px; margin-bottom: 16px; letter-spacing: 1px; transition: all 0.3s ease;margin-top: 35px; }
+        .section-badge:hover { background: #f97316; color: white; transform: translateY(-2px); }
+        .section-title { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.01em; color: #1e1b4b; margin-bottom: 16px; }
+        .section-subtitle { font-size: 1rem; color: #6c757d; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+
+        .unique-btn { display: inline-flex; align-items: center; gap: 12px; background: #f97316; color: white; text-decoration: none; padding: 14px 32px; font-weight: 600; border-radius: 40px; transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1); position: relative; overflow: hidden; border: none; cursor: pointer; }
+        .unique-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s ease; }
+        .unique-btn:hover::before { left: 100%; }
+        .unique-btn:hover { background: #ea580c; transform: translateY(-3px); gap: 18px; box-shadow: 0 10px 25px rgba(249,115,22,0.4); }
+
+        /* SECTION 1: HERO with BG Image */
+        .schedule-hero { min-height: 85vh; display: flex; align-items: center; position: relative; background: linear-gradient(rgba(30,27,75,0.85), rgba(30,27,75,0.9)), url('its10.webp'); background-size: cover; background-position: center; color: white; }
+        .hero-shape { position: absolute; right: 0; bottom: 0; width: 50%; height: 70%; background: #f9731620; clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%); z-index: 0; }
+
+        /* SECTION 2: CALENDAR PREVIEW - NO NAV BUTTONS */
+        .calendar-preview { background: white; border-radius: 28px; padding: 35px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08); }
+        .calendar-header { text-align: center; margin-bottom: 25px; }
+        .calendar-month { font-size: 1.3rem; font-weight: 700; color: #1e1b4b; }
+        .calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin-bottom: 15px; }
+        .weekday { padding: 12px; font-weight: 600; color: #1e1b4b; }
+        .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+        .calendar-date { padding: 12px; text-align: center; border-radius: 12px; transition: all 0.3s; cursor: pointer; background: #f8fafc; }
+        .calendar-date:hover { background: #f97316; color: white; transform: translateY(-3px); }
+        .calendar-date.active { background: #f97316; color: white; }
+        .calendar-date.other-month { color: #cbd5e1; }
+
+        /* SECTION 3: TIME SLOTS */
+        .time-slots { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+        .time-slot { background: white; border: 1px solid #e2e8f0; padding: 12px 24px; border-radius: 40px; font-weight: 500; transition: all 0.3s; cursor: pointer; }
+        .time-slot:hover, .time-slot.active { background: #f97316; color: white; transform: translateY(-3px); }
+
+        /* SECTION 4: MEETING TYPES */
+        .meeting-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .meeting-type-card { background: white; padding: 35px 25px; border-radius: 24px; text-align: center; border: 1px solid #e2e8f0; transition: all 0.4s; cursor: pointer; }
+        .meeting-type-card:hover, .meeting-type-card.active { transform: translateY(-8px); border-color: #f97316; box-shadow: 0 20px 30px -15px rgba(249,115,22,0.15); }
+        .meeting-type-card img { width: 70px; margin-bottom: 20px; }
+
+        /* SECTION 5: FORM SECTION */
+        .schedule-form { background: white; border-radius: 28px; padding: 45px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05); }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .form-input { width: 100%; padding: 14px 18px; border: 1px solid #e2e8f0; border-radius: 12px; font-family: inherit; transition: all 0.3s; }
+        .form-input:focus { outline: none; border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+        .form-input.error { border-color: #dc2626; background: #fef2f2; }
+        .error-text { color: #dc2626; font-size: 0.75rem; margin-top: 5px; display: none; }
+
+        /* SECTION 6: VIDEO INTEGRATION */
+        .video-integration { display: flex; gap: 50px; align-items: center; background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 28px; padding: 50px; color: white; }
+        .video-integration img { border-radius: 20px; width: 100%; max-width: 400px; }
+
+        /* SECTION 7: RECURRING OPTIONS WITH IMAGES */
+        .recurring-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .recurring-card { background: white; padding: 30px 20px; text-align: center; border-radius: 20px; transition: all 0.3s; cursor: pointer; border: 1px solid #e2e8f0; }
+        .recurring-card:hover, .recurring-card.active { transform: translateY(-5px); border-color: #f97316; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .recurring-card img { width: 60px; margin-bottom: 15px; }
+
+        /* SECTION 8: REMINDER SETTINGS */
+        .reminder-options { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .reminder-option { background: white; padding: 12px 28px; border-radius: 50px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.3s; border: 1px solid #e2e8f0; }
+        .reminder-option:hover, .reminder-option.active { background: #f97316; color: white; transform: translateY(-3px); }
+
+        /* SECTION 9: TEAM MEMBERS */
+        .team-members { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
+        .team-member { text-align: center; transition: all 0.3s; cursor: pointer; }
+        .team-member:hover { transform: translateY(-5px); }
+        .member-avatar { width: 80px; height: 80px; background: #f9731620; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+        .member-avatar img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+
+        /* SECTION 10: CTA */
+        .cta-banner { background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 28px; padding: 50px; text-align: center; color: white; }
+
+        /* Animation Classes */
+        .animate-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .animate-right { opacity: 0; transform: translateX(60px); transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .animate-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .animate-scale { opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .animate-left.show, .animate-right.show, .animate-up.show, .animate-scale.show { opacity: 1; transform: translateX(0); transform: translateY(0); transform: scale(1); }
+
+        @media (max-width: 900px) {
+            section { padding: 60px 0; }
+            .section-title { font-size: 2rem; }
+            .meeting-types, .form-grid, .recurring-grid { grid-template-columns: 1fr; gap: 20px; }
+            .video-integration { flex-direction: column; text-align: center; }
+            .calendar-days { gap: 5px; }
+            .calendar-date, .weekday { padding: 8px; font-size: 12px; }
+            .team-members { gap: 25px; }
+        }
+        @media (max-width: 600px) { .container { padding: 0 16px; } }
+
+        /* Back to Top Button - IT Meeting Services Theme */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #ea580c, #c2410c);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+.back-to-top i {
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<!-- SECTION 1: HERO with BG Image -->
+<div class="schedule-hero">
+    <div class="hero-shape"></div>
+    <div class="container" style="position: relative; z-index: 2;">
+        <div class="animate-up" style="max-width: 600px;">
+            <span style="background: #f97316; padding: 4px 12px; font-size: 0.75rem; border-radius: 20px;">SCHEDULE A MEETING</span>
+            <h1 style="margin: 20px 0;">Plan Your Next<br>Virtual Meeting</h1>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Schedule meetings with ease using our intelligent calendar integration and smart scheduling tools.</p>
+            <a href="404.html" class="unique-btn">Schedule Now →</a>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: CALENDAR PREVIEW - NO FORWARD/BACKWARD BUTTONS -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">📅 PICK A DATE</span>
+        <h2 class="section-title">Select Your Preferred Date</h2>
+        <p class="section-subtitle">Choose from available time slots that work for you and your team</p>
+    </div>
+    <div class="calendar-preview animate-scale">
+        <div class="calendar-header">
+            <div class="calendar-month">April 2026</div>
+        </div>
+        <div class="calendar-weekdays">
+            <div class="weekday">Sun</div><div class="weekday">Mon</div><div class="weekday">Tue</div><div class="weekday">Wed</div>
+            <div class="weekday">Thu</div><div class="weekday">Fri</div><div class="weekday">Sat</div>
+        </div>
+        <div class="calendar-days">
+            <div class="calendar-date other-month">30</div><div class="calendar-date other-month">31</div>
+            <div class="calendar-date">1</div><div class="calendar-date">2</div><div class="calendar-date">3</div><div class="calendar-date">4</div><div class="calendar-date">5</div>
+            <div class="calendar-date">6</div><div class="calendar-date">7</div><div class="calendar-date">8</div><div class="calendar-date">9</div><div class="calendar-date">10</div><div class="calendar-date">11</div><div class="calendar-date">12</div>
+            <div class="calendar-date">13</div><div class="calendar-date">14</div><div class="calendar-date">15</div><div class="calendar-date">16</div><div class="calendar-date">17</div><div class="calendar-date">18</div><div class="calendar-date">19</div>
+            <div class="calendar-date">20</div><div class="calendar-date">21</div><div class="calendar-date">22</div><div class="calendar-date">23</div><div class="calendar-date">24</div><div class="calendar-date">25</div><div class="calendar-date">26</div>
+            <div class="calendar-date">27</div><div class="calendar-date">28</div><div class="calendar-date">29</div><div class="calendar-date">30</div><div class="calendar-date other-month">1</div><div class="calendar-date other-month">2</div><div class="calendar-date other-month">3</div>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 3: TIME SLOTS -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">⏰ CHOOSE TIME</span>
+        <h2 class="section-title">Available Time Slots</h2>
+        <p class="section-subtitle">Select a time that fits your schedule</p>
+    </div>
+    <div class="time-slots animate-scale">
+        <div class="time-slot">9:00 AM</div><div class="time-slot">10:00 AM</div><div class="time-slot">11:00 AM</div>
+        <div class="time-slot">12:00 PM</div><div class="time-slot">1:00 PM</div><div class="time-slot">2:00 PM</div>
+        <div class="time-slot">3:00 PM</div><div class="time-slot">4:00 PM</div><div class="time-slot">5:00 PM</div>
+    </div>
+</div>
+
+<!-- SECTION 4: MEETING TYPES -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🎯 MEETING TYPE</span>
+        <h2 class="section-title">What Type of Meeting?</h2>
+        <p class="section-subtitle">Choose the meeting format that best suits your needs</p>
+    </div>
+    <div class="meeting-types">
+        <div class="meeting-type-card animate-left"><img src="its11.webp" alt="Video"><h3>Video Conference</h3><p>HD video meeting with screen sharing</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+        <div class="meeting-type-card animate-up"><img src="its12.webp" alt="Audio"><h3>Audio Call</h3><p>High-quality audio conferencing</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+        <div class="meeting-type-card animate-right"><img src="its13.webp" alt="Team"><h3>Team Sync</h3><p>Collaborative meeting with whiteboard</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+    </div>
+</div>
+
+<!-- SECTION 5: FORM SECTION with Validation -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">📝 MEETING DETAILS</span>
+        <h2 class="section-title">Fill in the Details</h2>
+        <p class="section-subtitle">All fields are mandatory to schedule your meeting</p>
+    </div>
+    <div class="schedule-form animate-scale">
+        <div class="form-grid">
+            <div><input type="text" id="meetingTitle" placeholder="Meeting Title *" class="form-input"><div class="error-text" id="titleError">Meeting title is required</div></div>
+            <div><select id="meetingTypeSelect" class="form-input"><option value="">Select Meeting Type *</option><option value="video">Video Conference</option><option value="audio">Audio Call</option><option value="team">Team Sync</option></select><div class="error-text" id="typeError">Please select meeting type</div></div>
+            <div><input type="email" id="yourEmail" placeholder="Your Email *" class="form-input"><div class="error-text" id="emailError">Valid email is required</div></div>
+            <div><input type="email" id="participantEmail" placeholder="Participant Email *" class="form-input"><div class="error-text" id="participantError">Participant email is required</div></div>
+            <div style="grid-column: span 2;"><textarea id="meetingDesc" placeholder="Meeting Description (Optional)" class="form-input" rows="3"></textarea></div>
+        </div>
+        <div style="margin-top: 30px; text-align: center;"><button id="scheduleBtn" class="unique-btn">Schedule Meeting →</button></div>
+    </div>
+</div>
+
+<!-- SECTION 6: VIDEO INTEGRATION -->
+<div class="container">
+    <div class="video-integration animate-scale">
+        <div><i class="fas fa-video" style="font-size: 3rem; color:#f97316;"></i><h2 style="margin-top: 15px;">Integrated with Your Favorite Tools</h2><p>Seamless integration with Google Calendar, Outlook, and Slack</p><a href="404.html" class="unique-btn" style="background: white; color:#f97316; margin-top:20px;">Learn More →</a></div>
+        <div><img src="its14.webp" alt="Integration" style="border-radius: 20px; width: 100%;"></div>
+    </div>
+</div>
+
+<!-- SECTION 7: RECURRING MEETINGS WITH IMAGES -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🔄 RECURRING</span>
+        <h2 class="section-title">Set Up Recurring Meetings</h2>
+        <p class="section-subtitle">Schedule meetings that repeat weekly, monthly, or custom intervals</p>
+    </div>
+    <div class="recurring-grid">
+        <div class="recurring-card animate-left"><img src="its15.webp" alt="Weekly"><i class="fas fa-calendar-week" style="font-size: 1.5rem; color:#f97316; display:block; margin-bottom:10px;"></i><h3>Weekly</h3><p>Every week on selected day</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+        <div class="recurring-card animate-up"><img src="its16.webp" alt="Bi-Weekly"><i class="fas fa-calendar-alt" style="font-size: 1.5rem; color:#f97316; display:block; margin-bottom:10px;"></i><h3>Bi-Weekly</h3><p>Every two weeks</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+        <div class="recurring-card animate-up"><img src="its17.webp" alt="Monthly"><i class="fas fa-calendar" style="font-size: 1.5rem; color:#f97316; display:block; margin-bottom:10px;"></i><h3>Monthly</h3><p>Same date each month</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+        <div class="recurring-card animate-right"><img src="its18.webp" alt="Custom"><i class="fas fa-infinity" style="font-size: 1.5rem; color:#f97316; display:block; margin-bottom:10px;"></i><h3>Custom</h3><p>Set your own schedule</p><a href="404.html" style="color:#f97316;">Select →</a></div>
+    </div>
+</div>
+
+<!-- SECTION 8: REMINDER SETTINGS -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🔔 REMINDERS</span>
+        <h2 class="section-title">Get Meeting Reminders</h2>
+        <p class="section-subtitle">Never miss a meeting with smart notifications</p>
+    </div>
+    <div class="reminder-options animate-scale">
+        <div class="reminder-option"><i class="fas fa-bell"></i> 5 min before</div>
+        <div class="reminder-option"><i class="fas fa-bell"></i> 15 min before</div>
+        <div class="reminder-option"><i class="fas fa-bell"></i> 30 min before</div>
+        <div class="reminder-option"><i class="fas fa-bell"></i> 1 hour before</div>
+        <div class="reminder-option"><i class="fas fa-bell"></i> 1 day before</div>
+    </div>
+</div>
+
+<!-- SECTION 9: TEAM MEMBERS -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">👥 INVITE TEAM</span>
+        <h2 class="section-title">Invite Team Members</h2>
+        <p class="section-subtitle">Add colleagues to your meeting</p>
+    </div>
+    <div class="team-members">
+        <div class="team-member animate-left"><div class="member-avatar"><img src="its19.webp" alt="Sarah"></div><h4>Sarah Chen</h4><p style="color:#6c757d;">Product Lead</p><a href="404.html" style="color:#f97316;">Invite →</a></div>
+        <div class="team-member animate-up"><div class="member-avatar"><img src="its1.webp" alt="Marcus"></div><h4>Marcus Okonkwo</h4><p style="color:#6c757d;">Engineering</p><a href="404.html" style="color:#f97316;">Invite →</a></div>
+        <div class="team-member animate-up"><div class="member-avatar"><img src="its2.webp" alt="Elena"></div><h4>Elena Vasquez</h4><p style="color:#6c757d;">Design Lead</p><a href="404.html" style="color:#f97316;">Invite →</a></div>
+        <div class="team-member animate-right"><div class="member-avatar"><i class="fas fa-user-plus fa-2x" style="color:#f97316;"></i></div><h4>Add New</h4><p style="color:#6c757d;">Invite by email</p><a href="404.html" style="color:#f97316;">Add →</a></div>
+    </div>
+</div>
+<br><br>
+<!-- SECTION 10: FINAL CTA -->
+<div class="container" style="margin-bottom: 80px;">
+    <div class="cta-banner animate-scale">
+        <h2>Ready to Schedule Your Meeting?</h2>
+        <p style="margin: 20px 0;">Join thousands of teams using Stackly for seamless scheduling</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="404.html" class="unique-btn" style="background: white; color:#f97316;">Schedule Now →</a>
+            <a href="404.html" class="unique-btn" style="background: transparent; border: 2px solid white;">Learn More →</a>
+        </div>
+    </div>
+</div>
+
+<button id="backToTopBtn" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<div id="footer-placeholder"></div>
+
+<script>
+    // Calendar Date Selection
+    document.querySelectorAll('.calendar-date').forEach(date => {
+        date.addEventListener('click', function() {
+            document.querySelectorAll('.calendar-date').forEach(d => d.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Time Slot Selection
+    document.querySelectorAll('.time-slot').forEach(slot => {
+        slot.addEventListener('click', function() {
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Meeting Type Card Selection
+    document.querySelectorAll('.meeting-type-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.meeting-type-card').forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Reminder Option Selection
+    document.querySelectorAll('.reminder-option').forEach(rem => {
+        rem.addEventListener('click', function() {
+            document.querySelectorAll('.reminder-option').forEach(r => r.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Recurring Card Selection
+    document.querySelectorAll('.recurring-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.recurring-card').forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Form Validation and Redirect
+    const scheduleBtn = document.getElementById('scheduleBtn');
+    const meetingTitle = document.getElementById('meetingTitle');
+    const meetingTypeSelect = document.getElementById('meetingTypeSelect');
+    const yourEmail = document.getElementById('yourEmail');
+    const participantEmail = document.getElementById('participantEmail');
+
+    function validateEmail(email) { return /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(email); }
+
+    scheduleBtn.addEventListener('click', function() {
+        let isValid = true;
+
+        if (!meetingTitle.value.trim()) { meetingTitle.classList.add('error'); document.getElementById('titleError').style.display = 'block'; isValid = false; }
+        else { meetingTitle.classList.remove('error'); document.getElementById('titleError').style.display = 'none'; }
+
+        if (!meetingTypeSelect.value) { meetingTypeSelect.classList.add('error'); document.getElementById('typeError').style.display = 'block'; isValid = false; }
+        else { meetingTypeSelect.classList.remove('error'); document.getElementById('typeError').style.display = 'none'; }
+
+        if (!yourEmail.value.trim() || !validateEmail(yourEmail.value.trim())) { yourEmail.classList.add('error'); document.getElementById('emailError').style.display = 'block'; isValid = false; }
+        else { yourEmail.classList.remove('error'); document.getElementById('emailError').style.display = 'none'; }
+
+        if (!participantEmail.value.trim() || !validateEmail(participantEmail.value.trim())) { participantEmail.classList.add('error'); document.getElementById('participantError').style.display = 'block'; isValid = false; }
+        else { participantEmail.classList.remove('error'); document.getElementById('participantError').style.display = 'none'; }
+
+        if (isValid) { window.location.href = '404.html'; }
+    });
+
+    // Clear errors on input
+    meetingTitle.addEventListener('input', function() { this.classList.remove('error'); document.getElementById('titleError').style.display = 'none'; });
+    meetingTypeSelect.addEventListener('change', function() { this.classList.remove('error'); document.getElementById('typeError').style.display = 'none'; });
+    yourEmail.addEventListener('input', function() { this.classList.remove('error'); document.getElementById('emailError').style.display = 'none'; });
+    participantEmail.addEventListener('input', function() { this.classList.remove('error'); document.getElementById('participantError').style.display = 'none'; });
+
+    // Scroll Animation - Left/Right
+    const animateElements = document.querySelectorAll('.animate-left, .animate-right, .animate-up, .animate-scale');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('show'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    animateElements.forEach(el => observer.observe(el));
+
+    // Header/Footer loading
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header-placeholder').innerHTML=d; initHeader();}).catch(e=>console.log('Header error'));
+        fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer-placeholder').innerHTML=d; initFooter();}).catch(e=>console.log('Footer error'));
+    });
+
+    function initHeader() {
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (hamburgerBtn && mobileMenu) {
+            hamburgerBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+        }
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                if (page) window.location.href = page + '.html';
+            });
+        });
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) loginBtn.addEventListener('click', () => window.location.href = 'login.html');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        if (getStartedBtn) getStartedBtn.addEventListener('click', () => window.location.href = 'signup.html');
+        const logoSect = document.querySelector('.logo-section');
+        if (logoSect) logoSect.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'index.html'; });
+    }
+
+    function initFooter() {
+        const subscribeBtn = document.getElementById('footerSubscribeBtn');
+        const emailInput = document.getElementById('footerEmail');
+        const emailError = document.getElementById('footerEmailError');
+        if (subscribeBtn && emailInput && emailError) {
+            subscribeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                if (!email) {
+                    emailError.classList.add('show');
+                    emailError.textContent = 'Please enter your email address';
+                    emailInput.classList.add('error');
+                } else if (!emailRegex.test(email)) {
+                    emailError.classList.add('show');
+                    emailError.textContent = 'Please enter a valid email address';
+                    emailInput.classList.add('error');
+                } else {
+                    emailError.classList.remove('show');
+                    emailInput.classList.remove('error');
+                    window.location.href = '404.html';
+                }
+            });
+            emailInput.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    emailError.classList.remove('show');
+                    this.classList.remove('error');
+                }
+            });
+        }
+    }
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (hamburgerBtn && mobileMenu) {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+
+    // Back to Top Button Functionality
+(function() {
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    
+    if (!backToTopBtn) return;
+    
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    
+    // Smooth scroll to top when clicked
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+})();
+</script>
+</body>
+</html>

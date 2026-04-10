@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Meeting Recordings | Stackly IT Meeting Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #f5f3ff; color: #1a1a2e; overflow-x: hidden; width: 100%; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+        section { padding: 90px 0; position: relative; }
+
+        section:nth-child(odd) { background: #ffffff; }
+        section:nth-child(even) { background: #f8f6ff; }
+        
+        /* SECTION 1: HERO with BG Image */
+        .hero-minimal { 
+            min-height: 85vh; 
+            display: flex; 
+            align-items: center; 
+            position: relative;
+            background: linear-gradient(rgba(30,27,75,0.85), rgba(30,27,75,0.9)), url('its15.webp'); 
+            background-size: cover; 
+            background-position: center; 
+            color: white; 
+        }
+        .hero-stats-row { display: flex; gap: 40px; margin-top: 35px; flex-wrap: wrap; }
+        .hero-stat-item { border-left: 2px solid #f97316; padding-left: 18px; }
+
+        .section-header { text-align: center; margin-bottom: 55px; }
+        .section-badge { display: inline-block; background: #f9731620; color: #f97316; font-size: 0.75rem; font-weight: 600; padding: 5px 14px; border-radius: 30px; margin-bottom: 18px; letter-spacing: 1px;margin-top: 40px; }
+        .section-title { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.01em; color: #1e1b4b; margin-bottom: 18px; }
+        .section-subtitle { font-size: 1rem; color: #6c757d; max-width: 600px; margin: 0 auto; line-height: 1.5; }
+
+        .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #f97316; color: white; text-decoration: none; padding: 12px 28px; font-weight: 600; border-radius: 40px; transition: all 0.3s; border: none; cursor: pointer; }
+        .btn-primary:hover { background: #ea580c; transform: translateY(-3px); gap: 14px; }
+        .btn-outline { background: transparent; border: 2px solid #f97316; color: #f97316; }
+        .btn-outline:hover { background: #f97316; color: white; }
+
+        /* Recording Card Styles */
+        .recordings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .recording-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #eef2ff; transition: 0.3s; }
+        .recording-card:hover { transform: translateY(-6px); border-color: #f97316; box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        
+        .card-thumb {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background: #1e1b4b;
+        }
+        
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-thumb:hover img {
+            transform: scale(1.05);
+        }
+        
+        .recording-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+            display: none;
+        }
+        
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: #f97316;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 3;
+        }
+        
+        .play-icon:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #ea580c;
+        }
+        
+        .card-thumb.video-playing img {
+            display: none;
+        }
+        
+        .card-thumb.video-playing .recording-video {
+            display: block !important;
+        }
+        
+        .card-info { padding: 20px; }
+        .card-date { font-size: 0.7rem; color: #f97316; margin-bottom: 8px; }
+
+        /* Tabs */
+        .tabs-container { background: white; border-radius: 20px; padding: 5px; display: inline-flex; margin-bottom: 35px; border: 1px solid #eef2ff; flex-wrap: wrap; justify-content: center; }
+        .tab-btn { padding: 12px 28px; background: none; border: none; font-weight: 600; cursor: pointer; border-radius: 16px; transition: 0.3s; }
+        .tab-btn.active { background: #f97316; color: white; }
+        .recordings-tab-content { display: none; }
+        .recordings-tab-content.active { display: block; }
+
+        /* Features Grid */
+        .features-4col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .feature-4col { text-align: center; padding: 30px 20px; background: white; border-radius: 20px; border: 1px solid #eef2ff; transition: 0.3s; }
+        .feature-4col:hover { transform: translateY(-5px); border-color: #f97316; }
+        .feature-4col i { font-size: 2rem; color: #f97316; margin-bottom: 15px; display: block; }
+
+        /* Split Content */
+        .split-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; background: white; border-radius: 28px; padding: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #eef2ff; }
+        .split-img img { width: 100%; border-radius: 20px; }
+
+        /* Progress Card */
+        .progress-card { background: white; border-radius: 24px; padding: 40px; max-width: 700px; margin: 0 auto; text-align: center; border: 1px solid #eef2ff; }
+        .meter { width: 100%; height: 10px; background: #eef2ff; border-radius: 10px; margin: 25px 0; overflow: hidden; }
+        .meter-fill { width: 67%; height: 100%; background: linear-gradient(90deg, #f97316, #ea580c); border-radius: 10px; }
+        .storage-stats { display: flex; justify-content: center; gap: 40px; margin: 25px 0; }
+
+        /* Format Pills */
+        .format-pills { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .format-pill { background: white; padding: 12px 28px; border-radius: 60px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid #eef2ff; transition: 0.3s; }
+        .format-pill:hover { border-color: #f97316; transform: translateY(-3px); }
+
+        /* Testimonials */
+        .testimonial-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .testimonial-card { background: white; padding: 35px; border-radius: 24px; border: 1px solid #eef2ff; }
+
+        /* Pricing */
+        .pricing-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .pricing-card { background: white; padding: 40px 30px; border-radius: 24px; text-align: center; border: 1px solid #eef2ff; transition: 0.3s; }
+        .pricing-card:hover { transform: translateY(-6px); border-color: #f97316; }
+        .pricing-card.featured { border: 2px solid #f97316; background: linear-gradient(135deg, #fff, #fff5ed); }
+
+        /* FAQ */
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: white; border-radius: 16px; margin-bottom: 16px; padding: 20px 25px; cursor: pointer; border: 1px solid #eef2ff; }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .faq-answer { margin-top: 15px; color: #6c757d; display: none; }
+
+        /* CTA */
+        .cta-box { background: linear-gradient(135deg, #1e1b4b, #312e81); border-radius: 32px; padding: 60px; text-align: center; color: white; }
+
+        /* Animations */
+        .animate-left, .animate-right, .animate-up, .animate-scale { opacity: 0; transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+        .animate-left { transform: translateX(-60px); }
+        .animate-right { transform: translateX(60px); }
+        .animate-up { transform: translateY(40px); }
+        .animate-scale { transform: scale(0.9); }
+        .animate-left.show, .animate-right.show, .animate-up.show, .animate-scale.show { opacity: 1; transform: translateX(0); transform: translateY(0); transform: scale(1); }
+
+        @media (max-width: 1000px) {
+            .features-4col, .recordings-grid, .pricing-row, .testimonial-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            .section-title { font-size: 2rem; }
+            .features-4col, .recordings-grid, .pricing-row, .testimonial-row, .split-content { grid-template-columns: 1fr; }
+            .hero-stats-row { flex-direction: column; gap: 20px; }
+            .tabs-container { flex-wrap: wrap; }
+            .storage-stats { flex-direction: column; gap: 15px; }
+            .container { padding: 0 20px; }
+            .play-icon { width: 45px; height: 45px; }
+            .card-info { padding: 15px; }
+        }
+        @media (max-width: 480px) { 
+            .container { padding: 0 16px; }
+            .play-icon { width: 40px; height: 40px; }
+            .play-icon i { font-size: 14px; }
+            .tab-btn { padding: 8px 16px; font-size: 12px; }
+        }
+
+        /* Back to Top Button - IT Meeting Services Theme */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: linear-gradient(135deg, #ea580c, #c2410c);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+.back-to-top i {
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover i {
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .back-to-top {
+        bottom: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<!-- SECTION 1: HERO with BG Image -->
+<div class="hero-minimal">
+    <div class="container">
+        <div class="animate-up">
+            <span style="background: #f97316; padding: 4px 12px; font-size: 0.7rem; border-radius: 20px;">RECORDINGS</span>
+            <h1 style="margin: 20px 0; font-size: 3.2rem;">Capture, Store &<br>Share Every Meeting</h1>
+            <p style="color: rgba(255,255,255,0.9); max-width: 500px;">Auto-recorded meetings with AI transcripts. Access anytime, anywhere.</p>
+            <div class="hero-stats-row"><div class="hero-stat-item"><div style="font-size: 1.8rem; font-weight: 800;">12K+</div><div>Recordings</div></div><div class="hero-stat-item"><div style="font-size: 1.8rem; font-weight: 800;">98%</div><div>Accuracy</div></div><div class="hero-stat-item"><div style="font-size: 1.8rem; font-weight: 800;">24/7</div><div>Access</div></div></div>
+            <a href="404.html" class="btn-primary" style="margin-top: 35px;">Start Recording →</a>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: RECORDING LIBRARY -->
+<div class="container">
+    <div class="section-header animate-up">
+        <span class="section-badge">🎥 RECORDING LIBRARY</span>
+        <h2 class="section-title">Your Meeting Recordings</h2>
+        <p class="section-subtitle">Access all your recorded meetings in one centralized library</p>
+    </div>
+    <div style="text-align: center;">
+        <div class="tabs-container animate-scale">
+            <button class="tab-btn active" data-tab="recent">Recent</button>
+            <button class="tab-btn" data-tab="starred">Starred</button>
+            <button class="tab-btn" data-tab="shared">Shared with Me</button>
+        </div>
+    </div>
+    
+    <!-- Recent Tab -->
+    <div id="recent-tab" class="recordings-tab-content active">
+        <div class="recordings-grid">
+            <div class="recording-card animate-left">
+                <div class="card-thumb" data-video="video1">
+                    <img src="its14.webp" alt="Product Strategy">
+                    <div class="play-icon" data-video="video1"><i class="fas fa-play"></i></div>
+                    <video id="video1" class="recording-video" preload="none">
+                        <source src="itv1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <div class="card-date">Apr 10, 2026</div>
+                    <h3>Product Strategy Review</h3>
+                    <p style="color:#6c757d; font-size:0.8rem;">1h 24min · 45MB</p>
+                    <a href="404.html" style="color:#f97316;">Watch Recording →</a>
+                </div>
+            </div>
+            
+            <div class="recording-card animate-up">
+                <div class="card-thumb" data-video="video2">
+                    <img src="its13.webp" alt="Engineering Standup">
+                    <div class="play-icon" data-video="video2"><i class="fas fa-play"></i></div>
+                    <video id="video2" class="recording-video" preload="none">
+                        <source src="itv2.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <div class="card-date">Apr 9, 2026</div>
+                    <h3>Engineering Standup</h3>
+                    <p style="color:#6c757d; font-size:0.8rem;">45min · 28MB</p>
+                    <a href="404.html" style="color:#f97316;">Watch Recording →</a>
+                </div>
+            </div>
+            
+            <div class="recording-card animate-right">
+                <div class="card-thumb" data-video="video3">
+                    <img src="its12.webp" alt="Client Demo">
+                    <div class="play-icon" data-video="video3"><i class="fas fa-play"></i></div>
+                    <video id="video3" class="recording-video" preload="none">
+                        <source src="itv3.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <div class="card-date">Apr 8, 2026</div>
+                    <h3>Client Demo Session</h3>
+                    <p style="color:#6c757d; font-size:0.8rem;">2h 10min · 78MB</p>
+                    <a href="404.html" style="color:#f97316;">Watch Recording →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Starred Tab -->
+    <div id="starred-tab" class="recordings-tab-content">
+        <div class="recordings-grid">
+            <div class="recording-card">
+                <div class="card-thumb" data-video="video4">
+                    <img src="its11.webp">
+                    <div class="play-icon" data-video="video4"><i class="fas fa-play"></i></div>
+                    <video id="video4" class="recording-video" preload="none">
+                        <source src="itv4.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <div class="card-date">Apr 5, 2026</div>
+                    <h3>Security Review</h3>
+                    <p style="color:#6c757d; font-size:0.8rem;">55min · 32MB</p>
+                    <a href="404.html" style="color:#f97316;">Watch Recording →</a>
+                </div>
+            </div>
+            <div class="recording-card">
+                <div class="card-thumb" data-video="video5">
+                    <img src="its10.webp">
+                    <div class="play-icon" data-video="video5"><i class="fas fa-play"></i></div>
+                    <video id="video5" class="recording-video" preload="none">
+                        <source src="itsv1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <div class="card-date">Apr 3, 2026</div>
+                    <h3>Quarterly Planning</h3>
+                    <p style="color:#6c757d; font-size:0.8rem;">3h 15min · 120MB</p>
+                    <a href="404.html" style="color:#f97316;">Watch Recording →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Shared Tab -->
+    <div id="shared-tab" class="recordings-tab-content">
+        <div class="recordings-grid">
+            <div class="recording-card">
+                <div class="card-thumb" data-video="video6">
+                    <img src="its9.webp">
+                    <div class="play-icon" data-video="video6"><i class="fas fa-play"></i></div>
+                    <video id="video6" class="recording-video" preload="none">
+                        <source src="itv1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <div class="card-date">Apr 7, 2026</div>
+                    <h3>Design Critique</h3>
+                    <p style="color:#6c757d; font-size:0.8rem;">1h 15min · 52MB</p>
+                    <a href="404.html" style="color:#f97316;">Watch Recording →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 35px;">
+        <a href="404.html" class="btn-primary btn-outline">View All Recordings →</a>
+    </div>
+</div>
+
+<!-- SECTION 3: POWERFUL FEATURES -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">✨ POWERFUL FEATURES</span>
+            <h2 class="section-title">Recording Tools That Work for You</h2>
+            <p class="section-subtitle">Everything you need to manage meeting recordings efficiently</p>
+        </div>
+        <div class="features-4col">
+            <div class="feature-4col animate-left"><i class="fas fa-microphone-alt"></i><h3>Auto-Record</h3><p>Automatic recording for all scheduled meetings</p></div>
+            <div class="feature-4col animate-up"><i class="fas fa-file-alt"></i><h3>AI Transcripts</h3><p>Smart transcripts with speaker identification</p></div>
+            <div class="feature-4col animate-up"><i class="fas fa-search"></i><h3>Searchable</h3><p>Find any word across all recordings</p></div>
+            <div class="feature-4col animate-right"><i class="fas fa-share-alt"></i><h3>Easy Sharing</h3><p>Share with team members securely</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 4: AI-POWERED TRANSCRIPTS -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">🤖 AI POWERED</span>
+            <h2 class="section-title">Smart Transcripts & Summaries</h2>
+            <p class="section-subtitle">Get more from your meetings with AI-generated insights</p>
+        </div>
+        <div class="split-content animate-scale">
+            <div class="split-img"><img src="its8.webp" alt="AI Transcripts"></div>
+            <div><i class="fas fa-robot" style="font-size: 2rem; color:#f97316;"></i><h2 style="margin: 15px 0;">AI-Powered Transcripts</h2><p>Get accurate transcripts with speaker labels, timestamps, and key highlights. Search across all your recordings instantly.</p><ul style="margin: 20px 0; list-style: none;"><li>✓ 98% accuracy rate</li><li>✓ 30+ languages supported</li><li>✓ Real-time processing</li></ul><a href="404.html" class="btn-primary">Try AI Transcript →</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 5: STORAGE MANAGEMENT -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">💾 STORAGE MANAGEMENT</span>
+            <h2 class="section-title">Cloud Storage at Your Fingertips</h2>
+            <p class="section-subtitle">Keep all your recordings safe and accessible</p>
+        </div>
+        <div class="progress-card animate-scale">
+            <i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem; color:#f97316;"></i>
+            <h3 style="margin: 15px 0;">Cloud Storage Usage</h3>
+            <div class="meter"><div class="meter-fill"></div></div>
+            <div class="storage-stats"><div><strong>67%</strong><br>Used</div><div><strong>100GB</strong><br>Total</div><div><strong>342</strong><br>Recordings</div></div>
+            <a href="404.html" class="btn-primary btn-outline">Upgrade Storage →</a>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 6: EXPORT FORMATS -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">📁 EXPORT FORMATS</span>
+            <h2 class="section-title">Download in Your Preferred Format</h2>
+            <p class="section-subtitle">Export recordings in multiple formats for any use case</p>
+        </div>
+        <div class="format-pills">
+            <div class="format-pill animate-left"><i class="fas fa-video"></i> MP4 Video</div>
+            <div class="format-pill animate-up"><i class="fas fa-file-audio"></i> MP3 Audio</div>
+            <div class="format-pill animate-up"><i class="fas fa-file-alt"></i> TXT Transcript</div>
+            <div class="format-pill animate-right"><i class="fas fa-file-pdf"></i> PDF Report</div>
+            <div class="format-pill animate-right"><i class="fas fa-file-word"></i> DOCX Summary</div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 7: USER TESTIMONIALS -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">💬 USER TESTIMONIALS</span>
+            <h2 class="section-title">Trusted by Teams Worldwide</h2>
+            <p class="section-subtitle">What our users say about recording features</p>
+        </div>
+        <div class="testimonial-row">
+            <div class="testimonial-card animate-left"><img src="its8.webp" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;"><i class="fas fa-quote-left" style="color:#f97316;"></i><p style="margin: 15px 0;">"The AI transcripts save us hours of manual work every week. Game changer for our team!"</p><h4>— Sarah Chen, PM</h4><a href="404.html" style="color:#f97316;">Read Story →</a></div>
+            <div class="testimonial-card animate-right"><img src="its7.webp" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-bottom: 15px;"><i class="fas fa-quote-left" style="color:#f97316;"></i><p style="margin: 15px 0;">"Recording quality is excellent. Easy to share with clients and stakeholders."</p><h4>— Marcus Okonkwo</h4><a href="404.html" style="color:#f97316;">Read Story →</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 8: PRICING PLANS -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">💰 PRICING PLANS</span>
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle">Choose the plan that fits your needs</p>
+        </div>
+        <div class="pricing-row">
+            <div class="pricing-card animate-left"><h3>Basic</h3><div style="font-size: 2rem; font-weight: 800; color:#f97316;">$0</div><p>/month</p><ul><li>✓ 5GB Storage</li><li>✓ 40min limit</li><li>✓ Basic transcripts</li></ul><a href="404.html" class="btn-primary">Get Started →</a></div>
+            <div class="pricing-card featured animate-up"><h3>Pro</h3><div style="font-size: 2rem; font-weight: 800; color:#f97316;">$15</div><p>/month</p><ul><li>✓ 100GB Storage</li><li>✓ Unlimited recordings</li><li>✓ AI transcripts</li></ul><a href="404.html" class="btn-primary">Get Started →</a></div>
+            <div class="pricing-card animate-right"><h3>Enterprise</h3><div style="font-size: 2rem; font-weight: 800; color:#f97316;">Custom</div><p>Contact us</p><ul><li>✓ Unlimited Storage</li><li>✓ Custom retention</li><li>✓ API access</li></ul><a href="404.html" class="btn-primary btn-outline">Contact Sales →</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 9: FREQUENTLY ASKED QUESTIONS -->
+<section>
+    <div class="container">
+        <div class="section-header animate-up">
+            <span class="section-badge">❓ FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Got questions? We've got answers</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item animate-left"><div class="faq-question">How long are recordings stored? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Recordings are stored for 90 days on Basic plan, 1 year on Pro, and unlimited on Enterprise.</div></div>
+            <div class="faq-item animate-right"><div class="faq-question">Can I download recordings? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, you can download recordings in MP4, MP3, or transcript formats anytime.</div></div>
+            <div class="faq-item animate-left"><div class="faq-question">Are recordings secure? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, all recordings are encrypted at rest and in transit with enterprise-grade security.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 10: READY TO START -->
+<section>
+    <div class="container" style="margin-bottom: 80px;">
+        <div class="cta-box animate-scale">
+            <h2>Ready to Start Recording?</h2>
+            <p style="margin: 20px 0;">Never miss important meeting details again</p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="404.html" class="btn-primary" style="background: white; color:#f97316;">Start Free Trial →</a>
+                <a href="404.html" class="btn-primary" style="background: transparent; border: 2px solid white;">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<button id="backToTopBtn" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<div id="footer-placeholder"></div>
+
+<script>
+    // ========== VIDEO PLAY/PAUSE FUNCTIONALITY ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get all play icons
+        const playIcons = document.querySelectorAll('.play-icon');
+        
+        playIcons.forEach(icon => {
+            // Remove any existing listeners by cloning
+            const newIcon = icon.cloneNode(true);
+            icon.parentNode.replaceChild(newIcon, icon);
+            
+            newIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const videoId = this.getAttribute('data-video');
+                const video = document.getElementById(videoId);
+                const cardThumb = this.closest('.card-thumb');
+                const thumbnailImg = cardThumb.querySelector('img:not(.recording-video)');
+                
+                if (!video) return;
+                
+                // If video is currently playing, pause it
+                if (video.style.display === 'block' && !video.paused) {
+                    video.pause();
+                    video.style.display = 'none';
+                    if (thumbnailImg) thumbnailImg.style.display = 'block';
+                    cardThumb.classList.remove('video-playing');
+                    this.innerHTML = '<i class="fas fa-play"></i>';
+                } 
+                // If video is paused or not started, play it
+                else {
+                    // Pause all other videos first
+                    document.querySelectorAll('.recording-video').forEach(otherVideo => {
+                        if (otherVideo !== video && otherVideo.style.display === 'block') {
+                            otherVideo.pause();
+                            otherVideo.style.display = 'none';
+                            const otherCard = otherVideo.closest('.card-thumb');
+                            if (otherCard) {
+                                const otherImg = otherCard.querySelector('img:not(.recording-video)');
+                                const otherIcon = otherCard.querySelector('.play-icon');
+                                if (otherImg) otherImg.style.display = 'block';
+                                otherCard.classList.remove('video-playing');
+                                if (otherIcon) otherIcon.innerHTML = '<i class="fas fa-play"></i>';
+                            }
+                        }
+                    });
+                    
+                    // Play current video
+                    video.style.display = 'block';
+                    if (thumbnailImg) thumbnailImg.style.display = 'none';
+                    cardThumb.classList.add('video-playing');
+                    video.play();
+                    this.innerHTML = '<i class="fas fa-pause"></i>';
+                    
+                    // When video ends, reset to thumbnail
+                    video.onended = () => {
+                        video.style.display = 'none';
+                        if (thumbnailImg) thumbnailImg.style.display = 'block';
+                        cardThumb.classList.remove('video-playing');
+                        this.innerHTML = '<i class="fas fa-play"></i>';
+                    };
+                }
+            });
+        });
+        
+        // ========== TAB SWITCHING ==========
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = {
+            recent: document.getElementById('recent-tab'),
+            starred: document.getElementById('starred-tab'),
+            shared: document.getElementById('shared-tab')
+        };
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                Object.values(tabContents).forEach(content => {
+                    if (content) content.classList.remove('active');
+                });
+                if (tabContents[tabId]) tabContents[tabId].classList.add('active');
+            });
+        });
+        
+        // ========== FAQ ACCORDION ==========
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            const icon = question.querySelector('i');
+            question.addEventListener('click', () => {
+                const isOpen = answer.style.display === 'block';
+                answer.style.display = isOpen ? 'none' : 'block';
+                icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+        });
+        
+        // ========== SCROLL ANIMATION ==========
+        const animateElements = document.querySelectorAll('.animate-left, .animate-right, .animate-up, .animate-scale');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('show');
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        animateElements.forEach(el => observer.observe(el));
+    });
+    
+    // ========== HEADER/FOOTER LOADING ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('header.html').then(r=>r.text()).then(d=>{document.getElementById('header-placeholder').innerHTML=d; initHeader();}).catch(e=>console.log('Header error'));
+        fetch('footer.html').then(r=>r.text()).then(d=>{document.getElementById('footer-placeholder').innerHTML=d; initFooter();}).catch(e=>console.log('Footer error'));
+    });
+    
+    function initHeader() {
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (hamburgerBtn && mobileMenu) {
+            hamburgerBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+        }
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                if (page) window.location.href = page + '.html';
+            });
+        });
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) loginBtn.addEventListener('click', () => window.location.href = 'login.html');
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        if (getStartedBtn) getStartedBtn.addEventListener('click', () => window.location.href = 'signup.html');
+        const logoSect = document.querySelector('.logo-section');
+        if (logoSect) logoSect.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'index.html'; });
+    }
+    
+    function initFooter() {
+        const subscribeBtn = document.getElementById('footerSubscribeBtn');
+        const emailInput = document.getElementById('footerEmail');
+        const emailError = document.getElementById('footerEmailError');
+        if (subscribeBtn && emailInput && emailError) {
+            subscribeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+                if (!email) {
+                    emailError.classList.add('show');
+                    emailError.textContent = 'Please enter your email address';
+                    emailInput.classList.add('error');
+                } else if (!emailRegex.test(email)) {
+                    emailError.classList.add('show');
+                    emailError.textContent = 'Please enter a valid email address';
+                    emailInput.classList.add('error');
+                } else {
+                    emailError.classList.remove('show');
+                    emailInput.classList.remove('error');
+                    window.location.href = '404.html';
+                }
+            });
+            emailInput.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    emailError.classList.remove('show');
+                    this.classList.remove('error');
+                }
+            });
+        }
+    }
+    
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (hamburgerBtn && mobileMenu) {
+                hamburgerBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    });
+
+    // Back to Top Button Functionality
+(function() {
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    
+    if (!backToTopBtn) return;
+    
+    // Show/hide button based on scroll position
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    });
+    
+    // Smooth scroll to top when clicked
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+})();
+</script>
+</body>
+</html>
